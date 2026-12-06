@@ -33,8 +33,8 @@ When the scan completes, it invokes `NtTerminateProcess` (`0x2C`) directly via `
 
 Requires `nasm` and a Windows linker (`ld` or `golink`):
 
-```cmd
-nasm -f win64 oba64.asm -o oba64.obj
+```bash
+nasm -f win64 x64-oba.asm -o oba64.obj
 ld -e _START oba64.obj -o oba64.exe
 oba64.exe
 echo %ERRORLEVEL%
