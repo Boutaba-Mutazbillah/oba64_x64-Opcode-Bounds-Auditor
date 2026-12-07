@@ -5,7 +5,7 @@ a simple scanner written in x86_64 assembly for windows that checks executable c
 ## how it works
 
 oba64 scans the code block between `_START` and `_END` to detect:
-- **near/short/indirect jumps (`0xE9`, `0xEB`, `0xFF`):** verifies if jump targets stay within valid code bounds.
+- **near/short/indirect jumps (`0xE9`, `0xEB`, `0xFF`):** checks if jump targets stay inside my code.
 - **software breakpoints (`0xCC`):** detects `int3` instructions.
 
 it exits using a direct `SYSCALL` to `NtTerminateProcess` (`0x2C`), returning `0` if clean or `255` if a hook or out-of-bounds jump is found.
